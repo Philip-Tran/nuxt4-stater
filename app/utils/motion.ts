@@ -1,8 +1,6 @@
 import type { MotionProps } from 'motion-v';
 
-export const slideUp = (
-  options: { y?: number; delay?: number; duration?: number } = {}
-): Partial<MotionProps<'div'>> => {
+export function slideUp(options: { y?: number; delay?: number; duration?: number } = {}): Partial<MotionProps<'div'>> {
   const { y = 15, delay, duration = 0.5 } = options;
 
   return {
@@ -11,4 +9,4 @@ export const slideUp = (
     inViewOptions: { once: true },
     transition: { delay, duration },
   };
-};
+}

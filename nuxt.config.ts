@@ -1,3 +1,6 @@
+import './lib/env';
+import tailwindcss from '@tailwindcss/vite';
+
 const SITE_NAME = 'Nuxt SSG Boilerplate';
 const SITE_URL = 'https://example.com';
 
@@ -11,6 +14,7 @@ export default defineNuxtConfig({
     '@nuxt/ui',
     'motion-v/nuxt',
     'nuxt-og-image',
+    'shadcn-nuxt',
   ],
 
   // $production: {
@@ -83,10 +87,21 @@ export default defineNuxtConfig({
 
   compatibilityDate: '2024-11-01',
 
+  nitro: {
+    esbuild: {
+      options: {
+        target: 'esnext'
+      }
+    }
+  },
+
   vite: {
     optimizeDeps: {
       entries: ['pages/**/*.vue', 'components/**/*.vue'],
     },
+    plugins: [
+      tailwindcss(),
+    ],
   },
 
   eslint: {
@@ -138,6 +153,18 @@ export default defineNuxtConfig({
     enabled: true,
     fonts: ['Noto+Sans+JP:400', 'Noto+Sans+JP:700'],
     zeroRuntime: true,
+  },
+
+  shadcn: {
+    /**
+     * Prefix for all the imported component
+     */
+    prefix: '',
+    /**
+     * Directory that the component lives in.
+     * @default "./components/ui"
+     */
+    componentDir: './app/components/ui'
   },
 
   sitemap: {

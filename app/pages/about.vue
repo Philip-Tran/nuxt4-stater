@@ -8,6 +8,7 @@ useSeoMeta({
 
 <template>
   <div class="min-h-svh py-20">
+    <div />
     <UContainer>
       <motion.h1 v-bind="slideUp()" class="text-3xl font-bold">
         {{ $t('About') }}

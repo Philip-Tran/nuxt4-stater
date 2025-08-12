@@ -39,6 +39,8 @@ useHead({
 
 <template>
   <UApp :tooltip="{ delayDuration: 100, skipDelayDuration: 150 }">
-    <NuxtPage />
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
   </UApp>
 </template>
